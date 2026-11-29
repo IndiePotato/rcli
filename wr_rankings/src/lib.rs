@@ -1,4 +1,5 @@
 #![allow(dead_code)]
+#![allow(clippy::print_in_format_impl)]
 
 use std::fmt::Formatter;
 
@@ -30,7 +31,11 @@ impl std::fmt::Display for InternationalRanking {
         if delta < 0 {
             print!(" {}", delta.to_string().red());
         } else if delta > 0 {
-            print!(" +{}", delta.to_string().bright_green());
+            print!(
+                " {}{}",
+                "+".bright_green(),
+                delta.to_string().bright_green()
+            );
         }
         Ok(())
     }
