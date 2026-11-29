@@ -1,4 +1,5 @@
 use clap::{Args, Parser, Subcommand};
+use prem_standings::get_prem_standings;
 use wr_rankings::{GenderParam, get_int_rankings};
 
 #[derive(Parser)]
@@ -39,9 +40,19 @@ struct RankingArgs {
     max: u8,
 }
 
+#[derive(Args, Debug)]
+struct StandingsArgs {
+    /// Whether or not to show in table format
+    #[arg(short, long, default_value_t = false)]
+    table: bool,
+}
+
 #[derive(Subcommand)]
 enum CompetitionStandings {
-    Prem,
+    Prem {
+        #[command(flatten)]
+        standings_args: StandingsArgs,
+    },
     Champ,
     Mlr,
     Top14,
@@ -64,8 +75,13 @@ fn main() {
                 let _ = get_int_rankings(GenderParam::WRU, rankings_args.max);
             }
         },
-        Commands::Standings(_competition) => {
-            todo!();
+        Commands::Standings(competition) => {
+            match &competition {
+                CompetitionStandings::Prem { standings_args } => {
+                    let _ = get_prem_standings(standings_args.table);
+                }
+                _ => todo!(),
+            };
         }
     }
 }
