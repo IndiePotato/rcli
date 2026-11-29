@@ -1,5 +1,6 @@
 use clap::{Args, Parser, Subcommand};
 use wr_rankings::{GenderParam, get_int_rankings};
+use prem_standings::get_prem_standings;
 
 #[derive(Parser)]
 #[command(version, about, long_about = None)]
@@ -64,8 +65,11 @@ fn main() {
                 let _ = get_int_rankings(GenderParam::WRU, rankings_args.max);
             }
         },
-        Commands::Standings(_competition) => {
-            todo!();
+        Commands::Standings(competition) => {
+            match &competition {
+                CompetitionStandings::Prem => get_prem_standings(),
+                _ => todo!()
+            };
         }
     }
 }
