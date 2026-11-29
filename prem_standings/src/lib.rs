@@ -135,6 +135,11 @@ pub fn get_prem_standings(table_format: bool) -> Result<(), Box<dyn std::error::
         .unwrap();
     let mut table_collection: Vec<Vec<CellStruct>> = vec![];
 
+    if !table_format {
+        println!("Pos Team GP W D L For Against Diff Bonus P");
+        println!("------------------------------------------");
+    }
+
     for team in &resp.data.groups[0].teams {
         if table_format {
             table_collection.push(vec![
