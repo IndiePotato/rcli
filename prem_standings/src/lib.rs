@@ -117,7 +117,10 @@ pub struct ImageUrls {
     DEFAULT: String,
 }
 
-pub fn get_prem_standings(table_format: bool) -> Result<(), Box<dyn std::error::Error>> {
+pub fn get_prem_standings(
+    api_key: &String,
+    table_format: bool,
+) -> Result<(), Box<dyn std::error::Error>> {
     let year = OffsetDateTime::now_utc().year();
     let url = format!(
         "https://rugby-union-feeds.incrowdsports.com/v1/tables/1011?provider=rugbyviz&season={}01",
@@ -126,7 +129,7 @@ pub fn get_prem_standings(table_format: bool) -> Result<(), Box<dyn std::error::
     let mut binding = ureq::get(url)
         .header("X-APP-ID", "web")
         .header("X-REALM", "prl")
-        .header("X-API-KEY", "zDiLQ9o18oVrwn30etwT")
+        .header("X-API-KEY", api_key)
         .call()?;
 
     let resp = binding
