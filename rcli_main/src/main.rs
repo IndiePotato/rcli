@@ -1,5 +1,6 @@
 use clap::{Args, Parser, Subcommand};
 use prem_standings::get_prem_standings;
+use rcli_config::get_rcli_config;
 use wr_rankings::{GenderParam, get_int_rankings};
 
 #[derive(Parser)]
@@ -64,6 +65,7 @@ enum CompetitionStandings {
 }
 
 fn main() {
+    let rcli_config = get_rcli_config().expect("Error parsing config.");
     let rugby_cli = RugbyCli::parse();
 
     match &rugby_cli.command {
@@ -78,7 +80,7 @@ fn main() {
         Commands::Standings(competition) => {
             match &competition {
                 CompetitionStandings::Prem { standings_args } => {
-                    let _ = get_prem_standings(standings_args.table);
+                    let _ = get_prem_standings(&rcli_config.prem.api_key, standings_args.table);
                 }
                 _ => todo!(),
             };
